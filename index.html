@@ -1,12 +1,79 @@
 <!DOCTYPE html>
-<html lang="">
-  <head>
-    <meta charset="utf-8">
-    <title></title>
-  </head>
-  <body>
-    <header></header>
-    <main></main>
-    <footer></footer>
-  </body>
-</html>
+
+<!-- data:text/html,<style>*{border:none;margin:0;outline:none;padding:0;}</style><iframe width="100%" height="100%" src="https://raymuncito.aclclouds.online"></iframe> -->
+<!-- so in js, we have to take the input of the website, and then put ${site} in the string -->
+
+<head>
+  <meta charset="utf-8">
+  <title>Google</title>
+  <meta name="darkreader-lock"> <!-- stops dark reader from making the site ugly af -->
+</head>
+
+<body>
+  <h1>unblock almost all sites</h1>
+  <input class='idk' id="sitetounblock" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" placeholder="https://game.site.app"><br>
+  <button class="unblocksite" type="button">Unblock!</button>
+  <select class="guh">
+  <option value="none">No Mask</option>
+    <option value="Google">Google</option>
+    <option value="Home - Classroom">Google Classroom</option>
+    <option value="Google Docs">Google Docs</option>
+  </select>
+  
+  <br><br><br>
+  <a class="dragger">Unblocked Site</a>
+  <br><br>
+  <h3>to use, drag the underlined "Unblocked Site" text to the bookmarks bar, open a new tab and then click the bookmark</h3>
+
+  <br><br><br><br>
+  <h2>why not all?</h2>
+  some sites, especially major ones like google, use CORS. CORS disables the method we use to unblock websites. if it says https://game.site.app refused to connect, then sadly this method wont work to unblock the site. this method also cannot bypass router level blocked sites.
+  <h2>does this work offline?</h2>
+  no, this method requires an internet connection to work.
+  <h2>can i bookmark the opened site?</h2>
+  yes, you can bookmark the opened site.
+  <h2>can they block the unblocker?</h2>
+  yes, technically, but it's unlikely. if they block this site, then find a mirror or host it yourself.
+</body>
+
+<script>
+  document.querySelector('.unblocksite').addEventListener('click', () => {
+    const thing = document.querySelector('.guh').value;
+    let title = '';
+    let favicon = '';
+
+    if (thing !== 'none') {
+      title = `<title>${thing}</title>`
+    }
+
+    if (thing === 'Google') {
+      favicon = '<link rel="icon" type="image/x-icon" href="https://google.com/favicon.ico">'
+    } else if (thing === 'Home - Classroom') {
+      favicon = '<link rel="icon" type="image/x-icon" href="https://ssl.gstatic.com/classroom/favicon.png">'
+    } else if (thing === 'Google Docs') {
+      favicon = '<link rel="icon" type="image/x-icon" href="https://ssl.gstatic.com/docs/documents/images/docs-favicon-2026-v2.ico">'
+    }
+
+    document.querySelector('.dragger').href = `data:text/html,${favicon}${title}<style>*{border:none;margin:0;outline:none;padding:0;}</style><iframe width="100%" height="100%" src="${document.querySelector('.idk').value}"></iframe>`
+  });
+</script>
+
+<style>
+  body {
+    background-color: #111111;
+  }
+
+  .unblocksite, .guh {
+    color: #111111;
+  }
+
+  input {
+    color:#444444;
+    width: 75%;
+    height: 3vh;
+  }
+
+  * { /* because of the dark bg, set other colors manually */
+    color: white;
+  }
+</style>
