@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-
-<!-- data:text/html,<style>*{border:none;margin:0;outline:none;padding:0;}</style><iframe width="100%" height="100%" src="https://raymuncito.aclclouds.online"></iframe> -->
-<!-- so in js, we have to take the input of the website, and then put ${site} in the string -->
 <!-- site by ray and aryxgd -->
 
 <head>
   <meta charset="utf-8">
   <title>Google</title>
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
   <link rel="icon" type="image/x-icon" href="https://google.com/favicon.ico">
   <meta name="darkreader-lock"> <!-- stops dark reader from making the site ugly af -->
+  <link rel="stylesheet" href='styles.css'>
 </head>
 
-<body>
+<body><div class="all">
+  <nav class="navbar"><button class="home"><i class='bx bxs-home'></i>Home</button><button class="faq"><i class='bx bxs-info-square'></i>FAQ</button><button class="github"><i class='bx bxl-github'></i>GitHub</button></nav>
   <h1>unblock almost all sites</h1>
-  by raymuncito and aryxgd<br><br><br>
+  <son>by <a target="_blank" rel="noopener noreferrer" href="http://raymuncito.aclclouds.online">raymuncito</a> and aryxgd</son><br><br><br>
   <input class='idk' id="sitetounblock" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" placeholder="https://game.site.app"><br>
   <button class="unblocksite" type="button">Unblock!</button>
   <select class="guh">
@@ -21,26 +21,23 @@
     <option value="Google">Google</option>
     <option value="Home - Classroom">Google Classroom</option>
     <option value="Google Docs">Google Docs</option>
+    <option value="Canva">Canva</option>
+    <option value="IXL">IXL</option>
   </select>
   
-  <br><br><br>
+  <br><br>
   <a class="dragger">Unblocked Site</a>
   <br><br>
   <h3>to use, drag the underlined "Unblocked Site" text to the bookmarks bar, open a new tab and then click the bookmark</h3>
-
-  <br><br><br><br>
-  <h2>why not all?</h2>
-  some sites, especially major ones like google, use CORS. CORS disables the method we use to unblock websites. if it says https://game.site.app refused to connect, then sadly this method wont work to unblock the site. this method also cannot bypass router level blocked sites.
-  <h2>does this work offline?</h2>
-  no, this method requires an internet connection to work.
-  <h2>can they block the unblocker?</h2>
-  yes, technically, but it's unlikely. if they block this site, then find a mirror or host it yourself.
-  <h2>how did you even find this</h2>
-  i was watching a video about someone putting snake in an sms message. they used the data:text/html method and i thought maybe i could just add
-</body>
+</div></body>
 
 <script>
   document.querySelector('.unblocksite').addEventListener('click', () => {
+    if (document.querySelector('.idk').value === '') {
+      alert('please enter a site to unblock')
+      return
+    }
+
     const thing = document.querySelector('.guh').value;
     let title = '';
     let favicon = '';
@@ -55,28 +52,28 @@
       favicon = '<link rel="icon" type="image/x-icon" href="https://ssl.gstatic.com/classroom/favicon.png">'
     } else if (thing === 'Google Docs') {
       favicon = '<link rel="icon" type="image/x-icon" href="https://ssl.gstatic.com/docs/documents/images/docs-favicon-2026-v2.ico">'
+    } else if (thing === 'Canva') {
+      favicon = '<link rel="icon" type="image/x-icon" href="https://static.canva.com/domain-assets/canva/static/images/favicon-1.ico">'
+    } else if (thing === 'IXL') {
+      favicon = '<link rel="icon" type="image/x-icon" href="https://www.ixl.com/ixl-favicon.png">'
+    } /* site by ray and aryxGD */
+
+    if (!document.querySelector('.idk').value.includes('https://') && !document.querySelector('.idk').value.includes('http://')) {
+      document.querySelector('.idk').value = 'http://' + document.querySelector('.idk').value
     }
 
-    document.querySelector('.dragger').href = `data:text/html,${favicon}${title}<style>*{border:none;margin:0;outline:none;padding:0;}</style><iframe width="100%" height="100%" src="${document.querySelector('.idk').value}"></iframe>`
+    document.querySelector('.dragger').href = `data:text/html,<meta name="darkreader-lock"><style>*{border:none;margin:0;outline:none;padding:0;}</style>${favicon}${title}<iframe width="100%" height="100%" src="${document.querySelector('.idk').value}"></iframe><!-- website unblocker by raymuncito and aryxGD -->`
+  });
+
+  document.querySelector('.faq').addEventListener('click', () => {
+    window.location.href = './faq'
+  });
+
+  document.querySelector('.home').addEventListener('click', () => {
+    window.location.href = './'
+  });
+
+  document.querySelector('.github').addEventListener('click', () => {
+    window.open('https://github.com/raymuncito/unblockallsites', '_blank', "noreferrer,noopener")
   });
 </script>
-
-<style>
-  body {
-    background-color: #111111;
-  }
-
-  .unblocksite, .guh {
-    color: #111111;
-  }
-
-  input {
-    color:#444444;
-    width: 75%;
-    height: 3vh;
-  }
-
-  * { /* because of the dark bg, set other colors manually */
-    color: white;
-  }
-</style>

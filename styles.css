@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Quicksand:wght@300..700&display=swap');
+
+body {
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: rgb(39, 0, 54);
+}
+*{
+  margin: 0;
+  color: #fff;
+  font-family: 'Poppins';
+}
+h1{
+  font-size: 4rem;
+}
+.unblocksite, .guh {
+  color: #111111;
+}
+.all {
+  padding-left: 1%;
+  padding-right: 2.5%;
+}
+input {
+  color:#444444;
+  width: 50%;
+  height: 3vh;
+  background: rgb(17, 0, 24);
+  outline: none;
+  border: none;
+  border-radius: 5px;
+  padding: 15px;
+  color: #fff;
+  caret-color: orange;
+}
+.navbar{
+  width: 100%;
+  position: relative;
+  left: -6px;
+  margin-top: 2%;
+  display: flex;
+  flex-direction: row;
+}
+.navbar button{
+  margin: 7px;
+  margin-left: 7px;
+  background: black;
+  width: fit-content;
+  height: 55px;
+  font-size: 20px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins';
+  padding: 30px;
+  color: rgb(167, 52, 161);
+  border: 2px solid rgb(167, 52, 161);
+  border-radius: 10px;
+  transition: 0.5s ease;
+}
+.navbar button:hover{
+  background: rgb(200, 100, 200);
+  color: black;
+  cursor: pointer;
+  transition: 0.5s ease;
+}
+.navbar button:hover i{
+  color: black;
+  transition: 0.5s ease;
+}
+.navbar i{
+  color: rgb(167, 52, 161);
+  margin-right: 3px;
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<head>
+  <meta charset="utf-8">
+  <title>Google</title>
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <link rel="icon" type="image/x-icon" href="https://google.com/favicon.ico">
+  <meta name="darkreader-lock"> <!-- stops dark reader from making the site ugly af -->
+  <link rel="stylesheet" href='../styles.css'>
+</head>
+
+<body><div class="all">
+  <nav class="navbar"><button class="home"><i class='bx bxs-home'></i>Home</button><button class="faq"><i class='bx bxs-info-square'></i>FAQ</button><button class="github"><i class='bx bxl-github'></i>GitHub</button></nav>
+  <h1>FAQ</h1>
+  <h2>why dont all sites get unblocked?</h2>
+  some sites, especially major ones like google, use CORS. CORS disables the method we use to unblock websites. if it says the site refused to connect, then sadly this method wont work to unblock the site. this method also cannot bypass router level blocked sites.
+  <br><br><h2>does this work offline?</h2>
+  no, this method requires an internet connection to work.
+  <br><br><h2>can they block the unblocker?</h2>
+  yes, technically, but it's unlikely. if they block this site, then find a mirror or host it yourself.
+  <br><br><h2>how did you even find this</h2>
+  i was watching a video about someone putting snake in an sms message. they used the data:text/html method and i thought maybe i could just add an iframe and it worked!
+</div></body>
+
+<style>
+ /* guh guh part 2*/
+ .all {
+  padding-left: 5.9%;
+ }
+</style>
+
+<script>
+  document.querySelector('.faq').addEventListener('click', () => {
+    window.location.href = './'
+  });
+
+  document.querySelector('.home').addEventListener('click', () => {
+    window.location.href = '../'
+  });
+
+  document.querySelector('.github').addEventListener('click', () => {
+    window.open('https://github.com/raymuncito/unblockallsites', '_blank', "noreferrer,noopener")
+  });
+</script>
