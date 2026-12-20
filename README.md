@@ -10,6 +10,9 @@ some sites, especially major ones like google, use CORS. CORS disables the metho
 ## does this work offline?
 
 no, this method requires an internet connection to work.
+## why doesn't my data save on my game?
+
+our method does not support saving data sadly
 ## can they block the unblocker?
 
 yes, technically, but it's unlikely. if they block this site, then find a mirror or host it yourself.
