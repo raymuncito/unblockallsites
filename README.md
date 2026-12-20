@@ -1,6 +1,6 @@
 the site can either be found on the github pages
 
-if it is blocked, try [the cloudflare mirror](unblockallsites.joei3211230.workers.dev)
+if it is blocked, try [the cloudflare mirror](https://unblockallsites.joei3211230.workers.dev)
 
 # FAQ
 
