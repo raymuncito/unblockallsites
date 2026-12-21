@@ -13,8 +13,8 @@
 <body><div class="all">
   <nav class="navbar"><button class="home"><i class='bx bxs-home'></i>Home</button><button class="faq"><i class='bx bxs-info-square'></i>FAQ</button><button class="github"><i class='bx bxl-github'></i>GitHub</button></nav>
   <h1>unblock almost all sites</h1>
-  <son>by <a target="_blank" rel="noopener noreferrer" href="http://raymuncito.aclclouds.online">raymuncito</a> and aryxgd</son><br><br><br>
-  <input class='idk' id="sitetounblock" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" placeholder="https://game.site.app"><br>
+  <son>by <a target="_blank" rel="noopener noreferrer" href="http://raymuncito.aclclouds.online">raymuncito</a> and aryxgd</son><br><son>will work best on blocked games sites</son><br><br>
+  <input class='idk' id="sitetounblock" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" placeholder="https://eaglercraftoffline.joei3211230.workers.dev"><br>
   <button class="unblocksite" type="button">Unblock!</button>
   <select class="guh">
   <option value="none">No Mask</option>
@@ -24,14 +24,22 @@
     <option value="Canva">Canva</option>
     <option value="IXL">IXL</option>
   </select>
+
+  <select class="method">
+  <option value="text/html">text/html Method</option>
+    <option value="proxy">Proxy Method</option>
+    <option value="blank">about:blank Method</option>
+  </select>
   
   <br><br>
-  <a class="dragger">Unblocked Site</a>
+  <a class="dragger" target="_blank">Unblocked Site</a>
   <br><br>
-  <h3>to use, drag the underlined "Unblocked Site" text to the bookmarks bar, open a new tab and then click the bookmark</h3>
+  <h3 class="methodUsage">to edit method usage, see changeMethodUsageText function</h3>
 </div></body>
 
 <script>
+  const clicky = new Event('click');
+
   document.querySelector('.unblocksite').addEventListener('click', () => {
     if (document.querySelector('.idk').value === '') {
       alert('please enter a site to unblock')
@@ -39,34 +47,98 @@
     }
 
     const thing = document.querySelector('.guh').value;
-    let title = '';
-    let favicon = '';
-
-    if (thing !== 'none') {
-      title = `<title>${thing}</title>`
-    }
-
-    if (thing === 'Google') {
-      favicon = '<link rel="icon" type="image/x-icon" href="https://google.com/favicon.ico">'
-    } else if (thing === 'Home - Classroom') {
-      favicon = '<link rel="icon" type="image/x-icon" href="https://ssl.gstatic.com/classroom/favicon.png">'
-    } else if (thing === 'Google Docs') {
-      favicon = '<link rel="icon" type="image/x-icon" href="https://ssl.gstatic.com/docs/documents/images/docs-favicon-2026-v2.ico">'
-    } else if (thing === 'Canva') {
-      favicon = '<link rel="icon" type="image/x-icon" href="https://static.canva.com/domain-assets/canva/static/images/favicon-1.ico">'
-    } else if (thing === 'IXL') {
-      favicon = '<link rel="icon" type="image/x-icon" href="https://www.ixl.com/ixl-favicon.png">'
-    } /* site by ray and aryxGD */
+    const method = document.querySelector('.method').value;
 
     if (!document.querySelector('.idk').value.includes('https://') && !document.querySelector('.idk').value.includes('http://')) {
-      document.querySelector('.idk').value = 'http://' + document.querySelector('.idk').value
+      document.querySelector('.idk').value = 'https://' + document.querySelector('.idk').value
     }
 
-    document.querySelector('.dragger').href = `data:text/html,<meta name="darkreader-lock"><style>*{border:none;margin:0;outline:none;padding:0;}</style>${favicon}${title}<iframe width="100%" height="100%" src="${document.querySelector('.idk').value}"></iframe><!-- website unblocker by raymuncito and aryxGD -->`
+    if (method === 'text/html') {
+      let title = '';
+      let favicon = '';
+
+      if (thing !== 'none') {
+        title = `<title>${thing}</title>`
+      }
+
+      if (thing === 'Google') {
+        favicon = '<link rel="icon" type="image/x-icon" href="https://google.com/favicon.ico">'
+      } else if (thing === 'Home - Classroom') {
+        favicon = '<link rel="icon" type="image/x-icon" href="https://ssl.gstatic.com/classroom/favicon.png">'
+      } else if (thing === 'Google Docs') {
+        favicon = '<link rel="icon" type="image/x-icon" href="https://ssl.gstatic.com/docs/documents/images/docs-favicon-2026-v2.ico">'
+      } else if (thing === 'Canva') {
+        favicon = '<link rel="icon" type="image/x-icon" href="https://static.canva.com/domain-assets/canva/static/images/favicon-1.ico">'
+      } else if (thing === 'IXL') {
+        favicon = '<link rel="icon" type="image/x-icon" href="https://www.ixl.com/ixl-favicon.png">'
+      } /* site by ray and aryxGD */
+
+      document.querySelector('.dragger').href = `data:text/html,<meta name="darkreader-lock"><style>*{border:none;margin:0;outline:none;padding:0;}</style>${favicon}${title}<iframe width="100%" height="100%" src="${document.querySelector('.idk').value}"></iframe><!-- website unblocker by raymuncito and aryxGD -->`
+    } else if (method === 'proxy') {
+      document.querySelector('.dragger').href = `https://cloudflareproxy.joei3211230.workers.dev?url=${document.querySelector('.idk').value}`
+    } else if (method === 'blank') {
+      const popup = window.open('about:blank', '_blank', 'width=1000,height=700,scrollbars=no,resizable=yes');
+
+      if (popup) {
+        const targetUrl = new URL(`${document.querySelector('.idk').value}`, window.location.href).href; 
+
+        popup.document.body.style.margin = '0';
+        popup.document.body.style.padding = '0';
+        popup.document.body.style.overflow = 'hidden';
+
+        popup.document.body.innerHTML = `
+          <iframe src="${targetUrl}" 
+            style="width:100vw; height:100vh; border:none; margin:0; padding:0; overflow:hidden;">
+          </iframe>
+        `;
+      } else {
+        alert('popup blocked, please allow popups.');
+      }
+    }
   });
+
+  function changeMethodUsageText() {
+    const method = document.querySelector('.method').value;
+    let mask = document.querySelector('.guh');
+
+    if (method === 'text/html') {
+      document.querySelector('.methodUsage').textContent = 'to use, drag the underlined "Unblocked Site" text to the bookmarks bar, open a new tab and then click the bookmark';
+    } else if (method === 'proxy') {
+      document.querySelector('.methodUsage').textContent = 'to use, click the underlined "Unblocked Site" text. feel free to bookmark it, too';
+    } else if (method === 'blank') {
+      document.querySelector('.methodUsage').textContent = 'to use, simply click "Unblock!"';
+    };
+
+    if (method === 'text/html') {
+      mask.disabled = false;
+    } else {
+      mask.disabled = true;
+    }
+
+    if (method !== 'blank') {
+      if (document.querySelector('.idk').value !== '') {
+        document.querySelector('.unblocksite').dispatchEvent(clicky)
+      }
+    }
+
+    document.querySelector('.dragger').href = null
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      if (document.querySelector('.idk').value !== '') {
+        document.querySelector('.unblocksite').dispatchEvent(clicky);
+      }
+    }
+  });
+
 
   document.querySelector('.faq').addEventListener('click', () => {
     window.location.href = './faq'
+  });
+
+  document.querySelector('.method').addEventListener('change', () => {
+    changeMethodUsageText();
   });
 
   document.querySelector('.home').addEventListener('click', () => {
@@ -76,4 +148,8 @@
   document.querySelector('.github').addEventListener('click', () => {
     window.open('https://github.com/raymuncito/unblockallsites', '_blank', "noreferrer,noopener")
   });
+
+  document.querySelector('.idk').value = 'a'
+  changeMethodUsageText();
+  document.querySelector('.idk').value = ''
 </script>

@@ -15,24 +15,30 @@ body {
 h1{
   font-size: 4rem;
 }
-.unblocksite, .guh {
-  color: #111111;
-}
 .all {
   padding-left: 1%;
   padding-right: 2.5%;
 }
-input {
+input, .unblocksite, .guh, .method {
   color:#444444;
-  width: 50%;
+  width: 88%;
   height: 3vh;
   background: rgb(17, 0, 24);
   outline: none;
   border: none;
-  border-radius: 5px;
+  border-radius: 10px;
   padding: 15px;
   color: #fff;
   caret-color: orange;
+}
+.guh, .unblocksite, .method {
+  position: relative;
+  height: 3.5vh;
+  margin-top: 1%;
+  width: 30%;
+}
+.guh:disabled {
+  color: #999
 }
 .navbar{
   width: 100%;
